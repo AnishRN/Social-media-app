@@ -1,0 +1,41 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= post.title + " - Echoes & Insights"
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" ,rel="stylesheet")
+
+        link(href="/viewselfpost.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/logout") Logout
+        section.view-post
+            .container
+                .post-header
+                    h2= post.title
+                    p.post-time Created on: #{post.uploadDate.toLocaleString()}
+                .post-content
+                    p= post.content
+                .post-stats
+                    span.likes
+                        i(class="fa fa-thumbs-up") 
+                        = post.likes.length
+                    span.dislikes
+                        i(class="fa fa-thumbs-down")
+                        = post.dislikes.length
+                .tags
+                    span Tags: 
+                    each tag in post.tags
+                        span.tag= tag
+                .post-actions
+                    a.back-btn(href='/manage') Back to Manage Posts
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

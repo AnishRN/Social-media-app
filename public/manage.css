@@ -1,0 +1,199 @@
+/* Global Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #2c3e50; /* Dark Gray for text */
+    background: #f5f7fa; /* Light off-white background */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures the body takes at least the full height of the viewport */
+}
+
+/* Wrapper for content and footer */
+.main-wrapper {
+    flex: 1; /* Ensures that this wrapper takes the remaining space between the header and footer */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: linear-gradient(to right, #ff6b6b, #f5a623); /* Warm gradient from soft orange to peach */
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+header .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+}
+
+header nav ul li {
+    display: inline;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover {
+    color: #f5a623; /* Peach color for hover effect */
+}
+
+/* Manage Posts Section */
+.manage-posts {
+    padding: 50px 0;
+    background: #fff;
+}
+
+.manage-posts .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.manage-posts h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #2c3e50; /* Dark gray */
+    text-align: center;
+}
+
+/* Create New Post Button */
+.new-post-btn {
+    display: inline-block;
+    background-color: #3498db; /* Soft blue */
+    color: white;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.new-post-btn:hover {
+    background-color: #2980b9; /* Darker blue on hover */
+}
+
+/* Posts List */
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post {
+    background: #ecf0f1; /* Light gray */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.post h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #2c3e50; /* Dark gray for post title */
+}
+
+.post p {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #7f8c8d; /* Light gray for post summary */
+}
+
+.post .post-time {
+    font-size: 0.9rem;
+    color: #95a5a6; /* Lighter gray for time */
+    margin-bottom: 10px;
+    display: block;
+    text-align: right; /* Align to the right */
+}
+
+/* Post Actions Styling */
+.post-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px; /* Space between buttons */
+}
+
+.post-actions a {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+/* View Button Styling */
+.view-btn {
+    background-color: #2ecc71; /* Green for view button */
+    color: white;
+}
+
+.view-btn:hover {
+    background-color: #27ae60; /* Darker green on hover */
+}
+
+/* Edit Button Styling */
+.edit-btn {
+    background-color: #3498db; /* Blue for edit button */
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #2980b9; /* Darker blue on hover */
+}
+
+/* Delete Button Styling */
+.delete-btn {
+    background-color: #e74c3c; /* Red for delete button */
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+/* Footer */
+footer {
+    background: #34495e; /* Dark gray for footer */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    margin-bottom: 0; /* Remove any margin at the bottom */
+    flex-shrink: 0; /* Prevent footer from shrinking */
+}
+
+footer p {
+    margin: 0;
+    font-size: 1rem;
+}

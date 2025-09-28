@@ -1,0 +1,32 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Manage Posts - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="manage.css", rel="stylesheet") 
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/logout") Logout
+        section.manage-posts
+            .container
+                h2 Manage Your Posts
+                a.new-post-btn(href="/manage/new") + Create New Post
+                .posts-list
+                    each post in posts
+                        .post
+                            h3= post.title 
+                            span.post-time Created on: #{post.uploadDate.toLocaleString()}
+                            .post-actions
+                                a.view-btn(href=`/posts/view/${post._id}`) View
+                                a.edit-btn(href=`/posts/edit/${post._id}`) Edit
+                                a.delete-btn(href=`/posts/delete/${post._id}`) Delete
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

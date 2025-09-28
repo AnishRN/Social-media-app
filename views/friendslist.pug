@@ -1,0 +1,39 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Friends List - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css", rel="stylesheet")
+        link(href="/friendslist.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/explore") Explore
+                        li: a(href="/logout") Logout
+
+        section.friends-list
+            .container
+                .search-container
+                    form(action="/friends/search", method="GET", class="input-group")
+                        input(type="text", id="search", name="query", placeholder="Search friends by username...")
+                        button.search-button(type="submit")
+                            i(class="fas fa-search")
+                .friends-container
+                    each friend in friends
+                        .friend-item
+                            a.avatar(href=`/profile/${friend.email}`)
+                                span= friend.username[0].toUpperCase()
+                            .friend-info
+                                h4= friend.username
+                                p= friend.firstname + ' ' + friend.lastname
+                            .actions
+                                form(action=`/profile/${friend.email}/remove-friend`, method="POST")
+                                    button.remove-friend(type="submit") Remove Friend
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

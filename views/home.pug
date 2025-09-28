@@ -1,0 +1,42 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="home.css", rel="stylesheet")
+    body
+        header
+            .header-container
+                h1 Echoes & Insights
+                p.slogan Your Voice, Your Stories, Shared with the World
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+                .auth-buttons
+                    a.btn.signin(href="/login") Sign In
+                    a.btn.register(href="/register") Register
+        main
+            section.hero
+                h2 Welcome to Echoes & Insights
+                p Dive into a world of stories, ideas, and inspiration. Join our community today and start sharing your voice.
+                a(href="/exploreblogs", class="btn explore") Explore Blogs        
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.
+
+        //- Chatbot UI (non-functional)
+        .chatbot-container
+            .chatbot-header
+                span Chat with Echo
+                i.fas.fa-comment-dots
+            .chatbot-body
+                .message.bot Hello! I'm Echo. I'm here to listen.
+                .message.user Hey Echo, what can I do here?
+                .message.bot You can explore blogs, share your thoughts, and connect with storytellers.
+            .chatbot-input
+                input(type="text", placeholder="Type a message...") 
+                button
+                    i.fas.fa-paper-plane

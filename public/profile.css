@@ -1,0 +1,218 @@
+/* Global Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #2c3e50; /* Dark Gray for text */
+    background: #f5f7fa; /* Light off-white background */
+}
+
+/* Header */
+/* Header */
+header {
+    background: linear-gradient(to right, #ff6b6b, #f5a623); /* Warm gradient from soft orange to peach */
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+header .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+header nav ul li {
+    display: inline;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover {
+    color: #f5a623; /* Peach color for hover effect */
+}
+
+
+/* Profile Edit Section */
+.profile-edit {
+    padding: 50px 0;
+    background: #f5f7fa; /* Light off-white background */
+}
+
+.profile-edit .container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.profile-edit h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 1rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 95%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-group input[type="date"] {
+    padding: 8px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    height: 100px;
+}
+
+/* Button Styling */
+button[type="submit"] {
+    background-color: #f5a623; /* Match the homepage gradient */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 95%;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #ff6b6b; /* Slightly darker shade on hover */
+}
+
+/* Link Styling */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    text-align: center;
+    color: #f5a623; /* Matching the link color with the homepage accent */
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ff6b6b; /* Change color to match hover on homepage */
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: #34495e; /* Dark gray for footer */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+footer p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Form Group Styling */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    padding: 10px;
+    color: #2c3e50;
+}
+
+.form-group input[type="submit"]:hover {
+    background-color: #f5a623; /* Change button color on hover */
+}
+
+/* Specific Styles for Buttons and Links */
+button[type="submit"] {
+    background-color: #f5a623; /* Match the homepage gradient */
+    color: white;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #ff6b6b; /* Slightly darker shade on hover */
+}
+
+a {
+    font-weight: 600;
+    color: #f5a623; /* Matching the link color with the homepage accent */
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ff6b6b; /* Change color to match hover on homepage */
+}
+
+.radio-buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.radio-buttons input[type="radio"] {
+    width: auto;
+    margin-right: 10px;
+    accent-color: #ff6b6b; /* Match radio button color with homepage accent */
+}
+
+.radio-buttons label {
+    font-size: 1rem;
+    color: #2c3e50;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+.radio-buttons input[type="radio"]:checked + label {
+    font-weight: 600;
+    color: #f5a623; /* Highlight selected option */
+}

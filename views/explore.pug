@@ -1,0 +1,65 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Search - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css", rel="stylesheet")
+        link(href="/explore.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+                        li: a(href="/logout") Logout
+        section.search-page
+            .container
+                .search-bars
+                    .search-bar.left
+                        form.search-form(action="/search/blogs", method="GET")
+                            .input-group
+                                input(type="text", name="query", placeholder="Search by tags/keywords...")
+                                button(type="submit")
+                                    i(class="fas fa-search")
+                    .search-bar.right
+                        form.search-form(action="/search/users", method="GET")
+                            .input-group
+                                input(type="text", name="query", placeholder="Search by users...")
+                                button(type="submit")
+                                    i(class="fas fa-search")
+
+                #blogs-section
+                    .random-blogs
+                        ul.blog-list
+                            each blog in blogs
+                                li.blog-item
+                                    .blog-content
+                                        .left
+                                            a(href=`/profile/${blog.userEmail}`)
+                                                .avatar= blog.username[0].toUpperCase()
+                                        .center
+                                            h4= blog.title
+                                            p.content-preview
+                                                |#{blog.content.substring(0, 200)}... 
+                                                a(href=`/blog/${blog._id}`) Read more...
+                                        .right
+                                            p.upload-date
+                                                span Upload Date: #{blog.uploadDate.toDateString()}
+                                            p.likes-dislikes
+                                                button.like-btn(type="button")
+                                                    i(class="fas fa-thumbs-up")
+                                                span.likes-count= blog.likes.length
+                                                button.dislike-btn(type="button")
+                                                    i(class="fas fa-thumbs-down")
+                                                span.dislikes-count= blog.dislikes.length
+                                    .bottom
+                                        .tags
+                                            each tag in blog.tags
+                                                span.tag #{tag}
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

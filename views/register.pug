@@ -1,0 +1,48 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Register - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="register.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+        section.register
+            .container
+                h2 Create Your Account
+                p Join our community and start sharing your stories and ideas with the world.
+
+                // Display error message if any
+                if errorMessage
+                    .error-message= errorMessage
+
+                form(action="/register" method="POST" class="register-form")
+                    .form-group
+                        label(for="username") Username:
+                        input(type="text" id="username" name="username" placeholder="Enter your username" required)
+                    .form-group
+                        label(for="email") Email Address:
+                        input(type="email" id="email" name="email" placeholder="Enter your email" required)
+                    .form-group
+                        label(for="password") Password:
+                        input(type="password" id="password" name="password" placeholder="Create a password" required)
+                    .form-group
+                        label(for="confirmPassword") Confirm Password:
+                        input(type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required)
+                    .form-group.checkbox
+                        input(type="checkbox" id="agree" name="agree")
+                        label(for="agree") I agree to 
+                            a(href="/terms-and-conditions") the Terms and Conditions
+                    input(type="submit" class="btn register-btn" value="Register")
+                p(class="login-link") Already have an account? 
+                    a(href="/login") Login here.
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

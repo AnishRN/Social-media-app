@@ -1,0 +1,50 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title User Profile - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="dashboard.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+                        li: a(href="/logout") Logout
+        section.dashboard
+            .container
+                .profile-section
+                    .profile-header
+                        .profile-avatar #{profile.username[0].toUpperCase()}
+                        h3.username #{profile.username}
+                        h2 #{profile.firstname || profile.username} #{profile.lastname || ''}
+                        p.bio #{profile.bio || 'This is a brief bio about the user. Update your profile to share more about yourself.'}
+                    .contact-info
+                        p Email: #{profile.email}
+                        if profile.contact
+                            p Contact: #{profile.contact}
+                        if profile.dob
+                            p Date of Birth: #{new Date(profile.dob).toLocaleDateString()}
+                        if profile.sex
+                            p Sex: #{profile.sex}
+                        if profile.nationality
+                            p Nationality: #{profile.nationality}
+                    .profile-options
+                        a(href="/edit") Edit Profile
+                        a(href="/manage") Manage Blogs
+                        a(href="/explore") Explore
+                        a(href="/friends") Friends List
+                .recent-posts
+                    h3 Recent Blog Posts
+                    each post in posts
+                        .post-summary
+                            h4= post.title
+                            p= post.content.substring(0, 200) + "..." || 'No description available.'
+                            a(href=`/blog/${post._id}`) Read more...
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

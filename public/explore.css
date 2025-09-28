@@ -1,0 +1,271 @@
+/* General Styling */
+html, body {
+    height: 100%; /* Ensure the body and html take the full height of the viewport */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+    color: #2c3e50;
+    background: #f5f7fa;
+    display: flex;
+    flex-direction: column; /* Make the body a flex container */
+}
+
+/* Header */
+header {
+    background: linear-gradient(to right, #ff6b6b, #f5a623);
+    color: white;
+    padding: 20px 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Blog Section */
+.random-blogs {
+    margin-top: 30px;
+}
+
+.random-blogs h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #ff6b6b;
+}
+
+.blog-list {
+    list-style: none;
+    padding: 0;
+}
+
+.blog-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 50px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    margin: 15px;
+}
+
+/* Main content layout */
+.blog-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap; 
+    margin: 15px;
+}
+
+.blog-content .left {
+    flex: 0 0 70px; /* Avatar takes fixed space */
+    margin-right: 20px;
+}
+
+.blog-content .left .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #3498db; /* Blue background for the avatar */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer; /* Makes the avatar clickable */
+}
+
+.blog-content .center {
+    flex: 1; /* Center part takes the remaining space */
+}
+
+.blog-content .center h4 {
+    font-size: 1.3rem;
+    color: #3498db;
+    margin: 0;
+    font-weight: bold;
+}
+
+.blog-content .center p.content-preview {
+    font-size: 1rem;
+    color: #7f8c8d;
+    margin: 10px 0;
+}
+
+.blog-content .right {
+    text-align: right;
+    margin-left: 20px;
+    flex: 0 0 150px; /* Fixed space for the right part */
+}
+
+.blog-content .right p {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin: 5px 0;
+}
+
+.blog-content .right .upload-date {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.blog-content .right .likes-dislikes {
+    font-size: 1rem;
+    color: #7f8c8d;
+}
+
+.blog-content .right button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #3498db;
+    transition: color 0.3s;
+}
+
+.blog-content .right button:hover {
+    color: #2980b9; /* Darker blue for hover effect */
+}
+
+.blog-content .right button:focus {
+    outline: none;
+}
+
+/* Bottom section for tags */
+.bottom {
+    margin-top: 15px;
+    text-align: left;
+    margin: 15px;
+    padding: 5px;
+    margin-top: 0px;
+}
+
+.bottom .tags {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.bottom .tags .tag {
+    background: #ecf0f1;
+    padding: 5px 10px;
+    margin-right: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #3498db;
+}
+
+.blog-info a {
+    font-size: 1rem;
+    color: #3498db;
+    text-decoration: none;
+    margin-top: 10px;
+    display: block;
+}
+
+.blog-info a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: #34495e;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto; /* Pushes the footer to the bottom */
+    width: 100%;
+}
+
+/* Search Bars */
+.search-bars {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    margin: 15px;
+    gap: 20px;
+}
+
+.search-bar {
+    width: 45%; /* Equal width for both search bars */
+    padding: 20px;
+    background: #ecf0f1; /* Light gray background */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-group {
+    display: flex;
+    width: 100%;
+    position: relative;
+}
+
+.input-group input {
+    width: calc(100% - 40px); /* Reserve space for the button */
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #3498db;
+}
+
+.input-group button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem; /* Increased size for visibility */
+    color: #3498db; /* Soft blue for visibility */
+    transition: color 0.3s;
+}
+
+.input-group button:hover {
+    color: #2980b9; /* Darker blue for hover effect */
+}
+
+.input-group i {
+    pointer-events: none; /* Ensure the icon doesn't block button clicks */
+}

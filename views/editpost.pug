@@ -1,0 +1,36 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= "Edit Post - " + post.title
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="/editpost.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/logout") Logout
+        section.edit-post
+            .container
+                h2 Edit Post
+                form(action=`/posts/edit/${post._id}`, method="POST")
+                    label(for="title") Title
+                    input(type="text", name="title", value=post.title, required=true)
+                    
+                    label(for="content") Content
+                    textarea(name="content", rows="10", required=true)= post.content
+                    
+                    label(for="tags") Tags (Comma separated)
+                    input(type="text", name="tags", value=post.tags.join(','), required=true)
+                    
+                    button(type="submit") Save Changes
+
+                .post-actions
+                    a.back-btn(href='/manage') Back to Manage Posts
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

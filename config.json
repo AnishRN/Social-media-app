@@ -1,0 +1,8 @@
+{
+    "host":"localhost",
+    "port":1010,
+    "dbname":"blogDB",
+    "dbsecret":"rzgnp",
+    "user":"admin",
+    "password": "Ph1hJto8WXurpbHP"
+}

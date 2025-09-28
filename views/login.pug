@@ -1,0 +1,38 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Login - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="login.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+        section.login
+            .container
+                h2 Login to Your Account
+                p Welcome back! Please enter your credentials to access your account.
+
+                // Display error message if any
+                if errorMessage
+                    .error-message= errorMessage
+
+                form(action="/login" method="POST" class="login-form")
+                    .form-group
+                        label(for="email") Email Address:
+                        input(type="email" id="email" name="email" placeholder="Enter your email" required)
+                    .form-group
+                        label(for="password") Password:
+                        input(type="password" id="password" name="password" placeholder="Enter your password" required)
+                    input(type="submit" class="btn login-btn" value="Login")
+                p(class="register-link") Don't have an account? 
+                    a(href="/register") Register here.
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

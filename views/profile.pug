@@ -1,0 +1,64 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Edit Profile - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="profile.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+                        li: a(href="/logout") Logout
+        section.profile-edit
+            .container
+                h2 Edit Your Profile
+                form(method="POST")
+                    .form-group
+                        label(for="firstname") First Name:
+                        input(type="text", id="firstname", name="firstname", value=profile.firstname || "", placeholder="Enter your first name")
+                    
+                    .form-group
+                        label(for="lastname") Last Name:
+                        input(type="text", id="lastname", name="lastname", value=profile.lastname || "", placeholder="Enter your last name")
+                    
+                    .form-group
+                        label(for="sex") Sex:
+                        .radio-buttons
+                            input(type="radio", id="male", name="sex", value="Male", checked=profile.sex === 'Male') 
+                            label(for="male") Male
+                            input(type="radio", id="female", name="sex", value="Female", checked=profile.sex === 'Female') 
+                            label(for="female") Female
+                                        
+                    .form-group
+                        label(for="dob") Date of Birth:
+                        input(type="date", id="dob", name="dob", value=profile.dob ? profile.dob.toISOString().split('T')[0] : "")
+                    
+                    .form-group
+                        label(for="nationality") Nationality:
+                        input(type="text", id="nationality", name="nationality", value=profile.nationality || "", placeholder="Enter your nationality")
+                    
+                    .form-group
+                        label(for="address") Address:
+                        input(type="text", id="address", name="address", value=profile.address || "", placeholder="Enter your address")
+                    
+                    .form-group
+                        label(for="contact") Contact Number:
+                        input(type="tel", id="contact", name="contact", value=profile.contact || "", placeholder="Enter your contact number")
+                    
+                    .form-group
+                        label(for="bio") Bio:
+                        textarea(id="bio", name="bio", placeholder="Tell us about yourself") #{profile.bio || ""}
+                    
+                    .form-group
+                        button(type="submit") Save Changes
+                
+                a(href="/dashboard") Go back to Dashboard
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

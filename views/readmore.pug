@@ -1,0 +1,51 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= post.title
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css", rel="stylesheet")
+        link(href="/readmore.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/explore") Explore
+                        li: a(href="/logout") Logout
+        section.post-details
+            .container
+                .post-header
+                    .author-info
+                        .avatar
+                            a(href=`/profile/${post.userEmail}`)
+                                = post.username[0].toUpperCase()
+                        .author-details
+                            p.author
+                                | By 
+                                a(href=`/profile/${post.userEmail}`)= post.username
+                                |  | Uploaded on 
+                                span= post.uploadDate.toDateString()
+                    h1= post.title
+                .post-body
+                    p.content= post.content
+                .post-tags
+                    h4 Tags
+                    ul.tags
+                        each tag in post.tags
+                            li.tag= tag
+                .post-interactions
+                    p.likes-dislikes
+                        span Likes: #{post.likes.length} | Dislikes: #{post.dislikes.length}
+                    form(action=`/blog/${post._id}/like`, method="POST")
+                        button.like-button(type="submit", class=post.likes.includes(userEmail) ? 'liked' : '')
+                            i(class="fas fa-thumbs-up") Like
+                    form(action=`/blog/${post._id}/dislike`, method="POST")
+                        button.dislike-button(type="submit", class=post.dislikes.includes(userEmail) ? 'disliked' : '')
+                            i(class="fas fa-thumbs-down") Dislike
+
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

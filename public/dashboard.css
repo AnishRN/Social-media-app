@@ -1,0 +1,208 @@
+/* Global Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #2c3e50; /* Dark Gray for text */
+    background: #f5f7fa; /* Light off-white background */
+    display: flex; /* Enable flexbox layout */
+    flex-direction: column; /* Stack elements vertically */
+    min-height: 100vh; /* Ensure the body takes at least full height of the viewport */
+}
+
+html {
+    height: 100%; /* Ensure the HTML element takes full height */
+}
+
+/* Header */
+header {
+    background: linear-gradient(to right, #ff6b6b, #f5a623); /* Warm gradient from soft orange to peach */
+    color: white;
+    padding: 20px 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between; /* Space between the logo and navigation */
+    align-items: center; /* Center items vertically */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 2rem; /* Slightly smaller for balance */
+    margin: 0;
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px; /* Spacing between navigation items */
+}
+
+header nav ul li {
+    display: inline;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover {
+    color: #f5a623; /* Peach color for hover effect */
+}
+
+/* Dashboard Section */
+.dashboard {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 0;
+    background: #fff;
+    flex: 1; /* Allow the dashboard to take up remaining space */
+}
+
+.dashboard .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Profile Avatar */
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    background-color: #ff6b6b; /* Warm red for placeholder */
+    color: white;
+    font-size: 3rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    text-transform: uppercase;
+    border: 3px solid black;
+}
+
+/* Profile Section */
+.profile-section {
+    width: 85%;
+}
+
+.profile-header {
+    text-align: center;
+}
+
+.profile-header h2 {
+    font-size: 1.5rem; /* Standard size for name */
+    margin: 10px 0;
+    font-weight: 300; /* Regular bold */
+    color: #2c3e50; /* Dark gray for the name */
+}
+
+.profile-header .username {
+    font-size: 2rem; /* Slightly larger font size */
+    font-weight: 900; /* Extra bold for emphasis */
+    margin-top: 10px; /* Space above username */
+    color: #2c3e50; /* Keep consistent dark gray color */
+    text-align: center; /* Center-align under the avatar */
+    text-transform: uppercase; /* Make the username all caps for more emphasis */
+}
+
+.bio {
+    font-size: 1.1rem;
+    color: #7f8c8d; /* Light gray for bio text */
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    margin: 5px 0;
+    color: #7f8c8d; /* Light gray for contact info */
+}
+
+/* Recent Posts Section */
+.recent-posts {
+    margin-top: 30px;
+    margin-left: 20px;
+}
+
+.recent-posts h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #ff6b6b; /* Warm red color for titles */
+}
+
+.post-summary {
+    margin-bottom: 20px;
+}
+
+.post-summary h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2c3e50; /* Dark gray for post titles */
+}
+
+.post-summary p {
+    font-size: 1rem;
+    color: #7f8c8d; /* Light gray for descriptions */
+}
+
+.post-summary a {
+    color: #3498db; /* Soft blue for links */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.post-summary a:hover {
+    color: #2980b9; /* Darker blue for hover effect */
+}
+
+/* Profile Options Styling */
+.profile-options {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.profile-options a {
+    display: inline-block;
+    background-color: #3498db; /* Soft blue for buttons */
+    color: white;
+    padding: 10px 20px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.profile-options a:hover {
+    background-color: #2980b9; /* Darker blue for hover effect */
+}
+
+/* Footer */
+footer {
+    background: #34495e; /* Dark gray for footer */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto; /* Push the footer to the bottom */
+}
+
+footer p {
+    margin: 0;
+    font-size: 1rem;
+}

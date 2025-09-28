@@ -1,0 +1,38 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Explore Blogs - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="/exploreblogs.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+                        li: a(href="/logout") Logout
+        section.explore
+            .container
+                h2 Latest Blog Posts
+                if posts.length > 0
+                    .posts
+                        each post in posts
+                            .post
+                                h4= post.title
+                                p= post.content.length > 150 ? post.content.slice(0, 150) + "..." : post.content
+                else
+                    p No blog posts available.
+                if !user
+                    .auth-prompt
+                        p Please log in or register to explore more.
+                        a(href="/login") Login
+                        a(href="/register") Register
+                else
+                    p You are logged in. Explore and enjoy more content!
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.

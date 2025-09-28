@@ -1,0 +1,51 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title View Profile - Echoes & Insights
+        link(href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap", rel="stylesheet")
+        link(href="/viewprofile.css", rel="stylesheet")
+    body
+        header
+            .container
+                h1 Echoes & Insights
+                nav
+                    ul
+                        li: a(href="/") Home
+                        li: a(href="/about") About
+                        li: a(href="/contact") Contact
+                        li: a(href="/logout") Logout
+
+        section.profile-view
+            .container
+                .profile-container
+                    .profile-header
+                        .avatar
+                            span #{user.username[0].toUpperCase()}
+                        .profile-details
+                            h2.username #{user.username}
+                            h3 #{user.firstname} #{user.lastname}
+                            p Sex: #{user.sex || "No info available."}
+                            p Bio: #{user.bio || "No bio available."}
+                            p Nationality: #{user.nationality || "Not provided" }
+                            p Date of Birth: #{user.dob ? user.dob.toISOString().split('T')[0] : "Not provided" }
+                            p Contact: #{user.contact || "Not provided" }
+                    .profile-actions
+                        if isFriend
+                            form(action=`/profile/${user.email}/remove-friend`, method="POST")
+                                button.add-friend(type="submit") Remove Friend
+                        else
+                            form(action=`/profile/${user.email}/add-friend`, method="POST")
+                                button.add-friend(type="submit") Add Friend
+                        a.view-posts(href="/search/users?query=" + user.username) View All Posts
+                .posts-container
+                    .recent-posts
+                        h3 Latest Blog Posts
+                        each post, index in posts.slice(0, 2)
+                            .post-summary
+                                h4= post.title
+                                p.content-preview= post.content.length > 100 ? post.content.slice(0, 100) + '...' : post.content
+                                a(href=`/blog/${post._id}`) Read more
+        footer
+            p &copy; 2025 Echoes & Insights. All rights reserved.
